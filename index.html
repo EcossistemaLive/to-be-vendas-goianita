@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-BE: Processo de Vendas | Casas Goianita | Live Consultoria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Núcleo da Identidade Visual (Brand Core) - Guia de Estilo V2 --- */
+        :root {
+            /* Paleta Principal */
+            --primary-bg: #06192a;     /* Azul Petróleo - Fundo principal */
+            --card-bg: #0A243D;        /* Azul Escuro - Fundo de cards */
+            --accent-color: #00e800;   /* Verde Vibrante - Destaques, links, titulos */
+            
+            /* Textos */
+            --text-primary: #ffffff;   /* Branco - Textos principais */
+            --text-muted: #cccccc;     /* Cinza Claro */
+            --text-subtle: #a0a0a0;     /* Cinza - Textos secundários e parágrafos */
+            
+            /* Bordas e Efeitos */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-glow: 0 0 8px rgba(0, 232, 0, 0.7); /* Sombra para o verde vibrante */
+
+            /* Tipografia */
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Merriweather', serif; /* Apenas para diagnósticos */
+
+            /* Tamanhos de Fonte (Mobile-First) */
+            --font-size-base: 1.1rem;
+            --font-size-h3: 1.5rem;
+            --font-size-h2: clamp(2rem, 4vw, 2.5rem);
+            --font-size-h1: clamp(2.5rem, 5vw, 3rem);
+
+            /* Escala de Espaçamento */
+            --space-sm: 1rem; /* 16px */
+            --space-md: 2rem; /* 32px */
+            --space-lg: 4rem; /* 64px */
+        }
+        /* --- Fim dos Tokens --- */
+
+        /* --- Reset Básico e Estilo do Body --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--primary-bg); /* Fallback */
+            color: var(--text-subtle);
+            line-height: 1.7;
+            
+            /* Textura de Fundo (Obrigatória) */
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+        }
+
+        /* --- Layout --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md) 0;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: var(--space-lg) 0;
+            }
+        }
+
+        /* --- Cabeçalho (Fixo) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--space-sm) 5%;
+            background-color: rgba(6, 25, 42, 0.8); /* --primary-bg com alfa */
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            height: 48px; /* 12 * 4 */
+            width: auto;
+        }
+        
+        main {
+            padding-top: 100px; /* Espaço para o header fixo */
+        }
+
+        /* --- Rodapé --- */
+        footer {
+            padding: var(--space-md) 5%;
+            text-align: center;
+            background-color: #000; /* Rodapé preto sólido */
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-logo {
+            height: 96px; /* --space-xl */
+            width: auto;
+            margin-bottom: var(--space-sm);
+        }
+        
+        /* --- Tipografia --- */
+        h1, h2, h3 {
+            font-family: var(--font-primary);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: var(--font-size-h1);
+            color: var(--accent-color);
+            text-shadow: var(--accent-glow);
+        }
+
+        h2 {
+            font-size: var(--font-size-h2);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: var(--font-size-h3);
+            color: var(--text-muted);
+            margin-top: var(--space-md);
+        }
+        
+        p {
+            margin-bottom: var(--space-sm);
+        }
+        
+        strong {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: var(--space-sm);
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Componente: Card --- */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+
+        /* --- Componente: Tabela Responsiva --- */
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+            margin-top: var(--space-md);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Garante que a tabela tenha largura mínima */
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        thead {
+            background-color: rgba(0, 232, 0, 0.1); /* Fundo verde sutil */
+        }
+
+        th {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        td:first-child {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* --- Componente: Botão --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: var(--space-md);
+        }
+
+        .btn:hover, .btn:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 232, 0, 0.4);
+            outline: none;
+        }
+
+        /* --- Animação (Conforme Guia de Estilo) --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            opacity: 0; /* Começa invisível */
+        }
+        
+        /* Classe adicionada via JS quando o elemento está visível */
+        .fade-in.is-visible {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png"
+                  alt="Logo Live Consultoria" class="header-logo" loading="lazy">
+            <span style="color: var(--text-subtle);">Projeto Casas Goianita</span>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="container fade-in" style="padding-top: var(--space-lg); text-align: center;">
+            <h1>Modelo Padronizado (TO-BE)</h1>
+            <p style="font-size: 1.25rem; color: var(--text-muted);">Processo de Vendas no Varejo</p>
+        </section>
+
+        <section class="container fade-in">
+            <div class="card">
+                <h2>Objetivo Geral do Processo</h2>
+                <p>Definir a situação futura ideal (TO-BE) para o departamento de Vendas, esclarecendo como a organização pode alcançar o estado desejado através de melhorias estruturais em tecnologia (Estoque Confiável), CRM (Foco no Cliente), Eficiência Operacional (Redesenho de Fluxos) e Gestão de Pessoas (Cultura de Performance).</p>
+            </div>
+        </section>
+
+        <section class="container fade-in">
+            <div class="card">
+                <h2>Pilar I: Fundação Tecnológica (Eliminando o "Furo de Estoque")</h2>
+                <p><strong>Objetivo:</strong> O maior gargalo encontrado no AS-IS é a falta de confiança no estoque do sistema, que força o vendedor a interromper o atendimento para ligar para outras lojas. No modelo ideal, este ponto de falha é totalmente eliminado.</p>
+                <p><strong>Gargalo (AS-IS) Eliminado:</strong> Dependência de confirmação manual/telefônica de estoque; perda de vendas por informação de estoque não confiável; tempo de procura elevado no depósito.</p>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Etapa</th>
+                                <th>Processo Chave (TO-BE)</th>
+                                <th>Descrição da Ação Ideal</th>
+                                <th>Tecnologia Essencial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1.1</td>
+                                <td>Estoque Integrado e em Tempo Real</td>
+                                <td>O novo sistema ERP/WMS deve ter um controle de inventário multi-loja 100% confiável, eliminando a necessidade de o vendedor ligar para outras lojas.</td>
+                                <td>ERP / WMS</td>
+                            </tr>
+                            <tr>
+                                <td>1.2</td>
+                                <td>Mapeamento de Localização (Seiton)</td>
+                                <td>Implementar um sistema de localização de mercadoria no depósito (Endereçamento), garantindo que o estoquista (ou vendedor) encontre o item na primeira tentativa.</td>
+                                <td>WMS / Coletor de Dados</td>
+                            </tr>
+                            <tr>
+                                <td>1.3</td>
+                                <td>Previsão de Demanda e Alertas</td>
+                                <td>O sistema usa dados históricos (BI) para prever a demanda e gerar alertas automáticos para Compras quando o estoque de itens "Top X" atingir o nível mínimo.</td>
+                                <td>BI / ERP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="container fade-in">
+            <div class="card">
+                <h2>Pilar II: Foco no Cliente e Otimização do Funil (CRM)</h2>
+                <p><strong>Objetivo:</strong> Transformar a falha da "venda anônima" (código genérico "888") em uma vantagem estratégica, construindo um histórico de compras para personalização e follow-up.</p>
+                <p><strong>Gargalo (AS-IS) Eliminado:</strong> Ausência de CRM; incapacidade de identificar clientes recorrentes; perda de dados valiosos sobre o comportamento do consumidor.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Etapa</th>
+                                <th>Processo Chave (TO-BE)</th>
+                                <th>Descrição da Ação Ideal</th>
+                                <th>Tecnologia Essencial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2.1</td>
+                                <td>Módulo CRM Obrigatório</td>
+                                <td>O novo sistema (ERP/CRM) deve tornar o cadastro mínimo obrigatório (Nome e Telefone/CPF) para a finalização da pré-venda, eliminando o código "888".</td>
+                                <td>ERP / CRM</td>
+                            </tr>
+                            <tr>
+                                <td>2.2</td>
+                                <td>Uso de Dados para Personalização</td>
+                                <td>O vendedor, com o histórico de compras em mãos (ou perfil comportamental), deve adaptar seu discurso e propostas (ex: abordagem lógica para perfil "Conformidade").</td>
+                                <td>CRM / Módulo BI</td>
+                            </tr>
+                            <tr>
+                                <td>2.3</td>
+                                <td>Cross-Selling e Up-Selling Otimizados</td>
+                                <td>Utilizar o sistema para identificar quais produtos são comprados em conjunto (tendências) e treinar o vendedor a fazer ofertas complementares.</td>
+                                <td>CRM / BI</td>
+                            </tr>
+                            <tr>
+                                <td>2.4</td>
+                                <td>Integração do Pipeline (Funil)</td>
+                                <td>O CRM deve mapear o Funil de Vendas (Pipeline) para que o vendedor e o gestor acompanhem as oportunidades em tempo real (Prospecção, Qualificação, etc.).</td>
+                                <td>CRM (Módulo de Pipeline)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="container fade-in">
+            <div class="card">
+                <h2>Pilar III: Padronização e Eficiência Operacional (Redesenho do Fluxo)</h2>
+                <p><strong>Objetivo:</strong> Eliminar o trabalho que não agrega valor e padronizar os *handoffs* (transferências de tarefas), liberando o vendedor da multitarefa (embalador, estoquista) que gera gargalos.</p>
+                <p><strong>Gargalo (AS-IS) Eliminado:</strong> Vendedor sobrecarregado com tarefas operacionais; atrito na comunicação entre vendedor e caixa; processo de transferência entre lojas manual e lento (baseado em ligações).</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Etapa Crítica</th>
+                                <th>Ação de Redesenho (TO-BE)</th>
+                                <th>Princípio de Gestão (5S/Lean)</th>
+                                <th>Tecnologia Essencial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Atendimento no Piso (Vendedor)</td>
+                                <td>O vendedor deve ser liberado das tarefas de baixo valor (embalagem, busca no depósito). Alocar um recurso (assistente/caixa) como ponto focal de embalagem e trocas.</td>
+                                <td>Lean/Seiri (Utilização): Focar na atividade primária (vender).</td>
+                                <td>N/A (Processo)</td>
+                            </tr>
+                            <tr>
+                                <td>Handoff (Negociação ao Caixa)</td>
+                                <td>O sistema deve ter um Fluxo de Pagamento Unificado, calculando automaticamente se a condição de pagamento final invalida o desconto aplicado pelo vendedor.</td>
+                                <td>Seiketsu (Padronização): Eliminar atrito operacional e erros.</td>
+                                <td>ERP / PDV</td>
+                            </tr>
+                            <tr>
+                                <td>Transferência Interlojas</td>
+                                <td>O vendedor (com estoque confiável) gera no sistema uma Ordem de Transferência Digital, que notifica o estoquista da outra loja (via coletor ou sistema).</td>
+                                <td>Kaizen/Eficiência: Automatizar o processo manual (ligação).</td>
+                                <td>ERP / WMS</td>
+                            </tr>
+                            <tr>
+                                <td>Recebimento de Mercadorias</td>
+                                <td>Após a conferência automatizada (Coletor/XML) no Estoque, o sistema deve liberar a mercadoria para venda automaticamente, eliminando o *delay* de estoque.</td>
+                                <td>Automação de Processos: Reduzir etapas manuais.</td>
+                                <td>ERP / WMS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+                
+        <section class="container fade-in">
+            <div class="card">
+                <h2>Pilar IV: Gestão de Pessoas e Melhoria Contínua (Shitsuke)</h2>
+                <p><strong>Objetivo:</strong> Assegurar que o processo TO-BE seja mantido (Disciplina/Shitsuke) e que a cultura de melhoria contínua (Kaizen) seja implementada através de treinamento e gestão por dados.</p>
+                <p><strong>Gargalo (AS-IS) Eliminado:</strong> Falta de treinamento padronizado; ausência de métricas de desempenho (KPIs) para o funil de vendas; conflitos de função (Caixa vs. Vendedor).</p>
+
+                <h3>4.1. Desenvolvimento e Padronização</h3>
+                <ul>
+                    <li><strong>Treinamento e Capacitação (Desenvolvimento de Habilidades):</strong> Implementar um programa urgente e contínuo de treinamento (Técnico/Produtos e Comportamental/Vendas), utilizando simulação (Role Play) para avaliar a absorção do feedback (Coachability).</li>
+                    <li><strong>Definição de Papéis e Metas Claras:</strong> O novo organograma deve ter missões e rotinas claras. A política de comissionamento deve ser justa para eliminar conflitos de função (ex: Caixa que vende deve ser comissionado).</li>
+                </ul>
+
+                <h3>4.2. Monitoramento por KPIs (Decisão Baseada em Fatos)</h3>
+                <p>O gestor deve monitorar o desempenho baseado em indicadores estratégicos (KPIs) para tomar decisões. Os indicadores-chave incluem:</p>
+                                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Indicador (KPI)</th>
+                                <th>O que Mede</th>
+                                <th>Objetivo de Análise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Taxa de Conversão</td>
+                                <td>% de negócios abertos que foram ganhos.</td>
+                                <td>Analisar onde estão sendo perdidos (topo, meio ou fundo do funil).</td>
+                            </tr>
+                            <tr>
+                                <td>Giro de Estoque</td>
+                                <td>Velocidade com que o estoque é vendido e reposto.</td>
+                                <td>Aumentar. (Maior giro = maior liquidez).</td>
+                            </tr>
+                            <tr>
+                                <td>Estoque Ideal</td>
+                                <td>Quantidade exata para atender a demanda sem quebra de estoque.</td>
+                                <td>Atingir o equilíbrio (minimizar custos de armazenamento).</td>
+                            </tr>
+                            <tr>
+                                <td>Sales-Through Rate (STR)</td>
+                                <td>% de estoque vendido comparado ao recebido.</td>
+                                <td>Detectar tendências de demanda e eficácia de promoções.</td>
+                            </tr>
+                            <tr>
+                                <td>Volume de Backorders</td>
+                                <td>Volume de pedidos pendentes por falta de produto.</td>
+                                <td>Reduzir a zero. (Taxa alta indica gestão de estoque inadequada).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="container fade-in">
+            <div class="card">
+                <h2>Conclusão do Modelo: A Melhoria Contínua (Kaizen)</h2>
+                <p>A aplicação consistente dessas melhorias garante que o processo TO-BE, apoiado por tecnologia e padronização (Seiketsu), se torne a nova cultura de excelência operacional (Shitsuke) da Casa Goianita.</p>
+                <p>Com este modelo, o departamento de Vendas deixa de "apagar incêndios" e "perder vendas" por falhas de estoque, e passa a gerenciar o funil de clientes de forma inteligente, garantindo a maximização da conversão e da receita.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-34.png"
+              alt="Logo Live Consultoria" class="footer-logo" loading="lazy">
+        <p style="color: var(--text-primary); font-weight: 600;">Live Consultoria Empresarial</p>
+        <p style="color: var(--text-subtle); font-size: 0.9rem;">Reestruturação Estratégica | Projeto Casas Goianita</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Seleciona todos os elementos que devem ter a animação
+            const targets = document.querySelectorAll('.fade-in');
+
+            // Configura o IntersectionObserver
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Se o elemento está visível
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Opcional: parar de observar depois que a animação rodou
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 // Ativa quando 10% do elemento está visível
+            });
+
+            // Observa cada elemento
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+            
+            // Fallback para caso o JS de 'alert' não seja permitido
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.onclick = (e) => {
+                    console.log("Funcionalidade de exportação simulada.");
+                    // Previne que um 'alert' bloqueie a execução
+                    if (typeof alert === 'function') {
+                        alert('Funcionalidade de exportação a ser implementada.');
+                    }
+                };
+            });
+        });
+    </script>
+
+</body>
+</html>
